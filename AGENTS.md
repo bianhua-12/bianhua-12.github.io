@@ -1,4 +1,4 @@
-﻿# Repository Guidelines
+# Repository Guidelines
 
 This repository hosts a personal website built with React (Vite + TypeScript) and deployed to GitHub Pages via GitHub Actions. A legacy Hexo site remains in `GitHubPage/` for reference only.
 
@@ -50,16 +50,10 @@ There is no dedicated test suite. Validate changes with `yarn typecheck`, `yarn 
 
 ## Branching & Release Workflow
 
-- Day-to-day development happens on `dev`.
-- `main` is connected to GitHub Actions Pages deploy; pushing to `main` triggers site update on GitHub Pages.
-- Standard release flow:
-  1. `git checkout dev`
-  2. Make changes, commit, and push: `git push origin dev`
-  3. `git checkout main`
-  4. Merge `dev` into `main`: `git merge dev`
-  5. Push `main` to trigger deploy: `git push origin main`
-  6. Switch back to `dev`: `git checkout dev`
-  7. Push `dev` again to keep remote branch in sync: `git push origin dev`
+- Work on `main` directly: `.github/workflows/pages.yml` builds and deploys on every push to `main`.
+- The `dev` branch was retired in 2026-11: it had no commits of its own (`main` was ahead by 14) and only added a merge step to every change. Do not recreate it.
+- For risky layout changes, push a short-lived feature branch (e.g. `try/hero-copy`) and open a PR; merge into `main` once the build check passes.
+
 ## CI Notes
 
 - `.github/workflows/pages.yml`: build + deploy on push to `main`.
