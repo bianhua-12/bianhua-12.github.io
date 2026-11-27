@@ -1,14 +1,15 @@
 name: Sync CV.pdf from cv-latex
 
-# 把 cv-latex 仓库里的 CV.pdf 同步到本仓库 public/attaches/CV.pdf。
-# 触发方式：每周一自动 + 手动 workflow_dispatch。
-# 鉴权：两个 deploy key（本仓库可写、cv-latex 只读），存在仓库 secrets 里；
-#       用 deploy key 推送会正常触发 pages 部署（GITHUB_TOKEN 推送不会）。
+# Copies CV.pdf from the private cv-latex repo into public/attaches/CV.pdf.
+# Triggers: weekly schedule + manual workflow_dispatch.
+# Auth: two deploy keys (write access to this repo, read access to cv-latex),
+# stored as repository secrets. A deploy-key push does trigger the Pages
+# deployment, while a GITHUB_TOKEN push would not.
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 3 * * 1"   # 每周一 03:00 UTC（北京时间 11:00）
+    - cron: "0 3 * * 1"
 
 permissions:
   contents: read
