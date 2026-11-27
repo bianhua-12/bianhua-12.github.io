@@ -1,4 +1,4 @@
-# Repository Guidelines
+﻿# Repository Guidelines
 
 This repository hosts a personal website built with React (Vite + TypeScript) and deployed to GitHub Pages via GitHub Actions. A legacy Hexo site remains in `GitHubPage/` for reference only.
 
@@ -60,3 +60,8 @@ There is no dedicated test suite. Validate changes with `yarn typecheck`, `yarn 
   5. Push `main` to trigger deploy: `git push origin main`
   6. Switch back to `dev`: `git checkout dev`
   7. Push `dev` again to keep remote branch in sync: `git push origin dev`
+## CI Notes
+
+- `.github/workflows/pages.yml`: build + deploy on push to `main`.
+- `.github/workflows/sync-cv.yml`: pulls `CV.pdf` from the private `bianhua-12/cv-latex` repo into `public/attaches/CV.pdf` (weekly + manual). It needs two repository secrets: `CV_SYNC_KEY` (write deploy key on this repo, so the push triggers Pages) and `CV_READ_KEY` (read-only deploy key on `cv-latex`).
+
