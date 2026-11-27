@@ -2,9 +2,12 @@ name: Sync CV.pdf from cv-latex
 
 # Copies CV.pdf from the private cv-latex repo into public/attaches/CV.pdf.
 # Triggers: weekly schedule + manual workflow_dispatch.
-# Auth: two deploy keys (write access to this repo, read access to cv-latex),
-# stored as repository secrets. A deploy-key push does trigger the Pages
-# deployment, while a GITHUB_TOKEN push would not.
+# Auth: two deploy keys, stored as repository secrets.
+#   CV_SYNC_KEY  write access to this repo (used by ssh-agent for the push)
+#   CV_READ_KEY  read access to cv-latex (used explicitly for the clone, so the
+#                agent never offers the write key to cv-latex)
+# A deploy-key push triggers the Pages deployment, while a GITHUB_TOKEN push
+# would not.
 
 on:
   workflow_dispatch:
@@ -20,17 +23,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up SSH deploy keys
+      - name: Set up write deploy key
         uses: webfactory/ssh-agent@v0.9.0
         with:
-          ssh-private-key: |
-            ${{ secrets.CV_SYNC_KEY }}
-            ${{ secrets.CV_READ_KEY }}
+          ssh-private-key: ${{ secrets.CV_SYNC_KEY }}
 
-      - name: Trust github.com host key
-        run: ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+      - name: Set up read deploy key
+        env:
+          READ_KEY: ${{ secrets.CV_READ_KEY }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$READ_KEY" > ~/.ssh/cv_read
+          chmod 600 ~/.ssh/cv_read
+          ssh-keyscan -H github.com >> ~/.ssh/known_hosts
 
       - name: Fetch latest CV.pdf
+        env:
+          GIT_SSH_COMMAND: "ssh -i ~/.ssh/cv_read -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
         run: |
           set -euo pipefail
           git clone --depth 1 git@github.com:bianhua-12/cv-latex.git /tmp/cv-latex
