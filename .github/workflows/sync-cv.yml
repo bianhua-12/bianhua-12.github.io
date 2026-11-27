@@ -1,0 +1,50 @@
+name: Sync CV.pdf from cv-latex
+
+# 把 cv-latex 仓库里的 CV.pdf 同步到本仓库 public/attaches/CV.pdf。
+# 触发方式：每周一自动 + 手动 workflow_dispatch。
+# 鉴权：两个 deploy key（本仓库可写、cv-latex 只读），存在仓库 secrets 里；
+#       用 deploy key 推送会正常触发 pages 部署（GITHUB_TOKEN 推送不会）。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # 每周一 03:00 UTC（北京时间 11:00）
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up SSH deploy keys
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: |
+            ${{ secrets.CV_SYNC_KEY }}
+            ${{ secrets.CV_READ_KEY }}
+
+      - name: Trust github.com host key
+        run: ssh-keyscan -H github.com >> ~/.ssh/known_hosts
+
+      - name: Fetch latest CV.pdf
+        run: |
+          set -euo pipefail
+          git clone --depth 1 git@github.com:bianhua-12/cv-latex.git /tmp/cv-latex
+          cp /tmp/cv-latex/CV.pdf public/attaches/CV.pdf
+
+      - name: Commit and push if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- public/attaches/CV.pdf; then
+            echo "CV.pdf is already up to date"
+            exit 0
+          fi
+          git config user.name "cv-sync-bot"
+          git config user.email "cv-sync-bot@users.noreply.github.com"
+          git add public/attaches/CV.pdf
+          git commit -m "chore: sync CV.pdf from cv-latex"
+          git remote set-url origin git@github.com:bianhua-12/bianhua-12.github.io.git
+          git push origin HEAD:main
