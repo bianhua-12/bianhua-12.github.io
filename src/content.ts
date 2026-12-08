@@ -2,7 +2,7 @@ export const site = {
   title: "Shuaihang Chen",
   role: "Robotics PhD Candidate",
   affiliation: "Zhongguancun Academy",
-  bio: "Scalable offline RL on large robot datasets and real-world evaluation for action-model pretraining.",
+  bio: "Policy post-training with low real-robot cost via sim-real co-training, world models, and offline RL.",
   links: {
     github: "https://github.com/bianhua-12/",
     scholar: "https://scholar.google.com/citations?user=mvKthu0AAAAJ&hl=zh-CN",
@@ -56,43 +56,33 @@ export const aboutParagraphs: TextSegment[][] = [
     { text: "." },
   ],
   [
-    { text: "My primary research focus is ", strong: false },
-    { text: "scalable offline reinforcement learning on large robot datasets", strong: true },
+    { text: "My primary research focuses on ", strong: false },
+    { text: "policy post-training with low real-robot cost", strong: true },
     {
-      text: " for robot policies. I study how to improve embodied policies from large, heterogeneous collections of offline robot trajectories.",
+      text: " for embodied AI. Rather than relying on expensive online real-world rollouts or heavy teleoperation, I study how to effectively improve Vision-Language-Action (VLA) and robot policies through simulation, learned world models, and existing mixed-quality trajectories.",
     },
   ],
   [
-    { text: "In parallel, I work on ", strong: false },
-    { text: "large-scale real-world robot evaluation for Homebody action-model pretraining", strong: true },
+    { text: "In this direction, I work on " },
+    { text: "offline RL, reward and advantage modeling", strong: true },
+    { text: ", and " },
+    { text: "world-model-based policy optimization", strong: true },
     {
-      text: ", studying how pretrained action representations transfer to downstream manipulation tasks through systematic evaluation on real robots.",
+      text: " to turn mixed-quality trajectories and virtual rollouts into reliable policy-improvement signals. This line of work includes ",
     },
-  ],
-  [
-    { text: "Previously, I explored " },
-    { text: "reward modeling for VLA post-training", strong: true },
-    { text: " and built the supporting post-training infrastructure in " },
+    { text: "STEAM", href: site.links.steam, strong: true },
+    { text: " and post-training infrastructure contributions to " },
     { text: "RLinf", href: site.links.rlinf, strong: true },
-    {
-      text: ". This line of work resulted in ",
-    },
-    { text: "STEAM", strong: true },
     { text: "." },
   ],
   [
-    { text: "Before that, I worked on " },
-    { text: "latent action models", strong: true },
-    { text: ", resulting in " },
-    { text: "LaWAM", href: site.links.laWam, strong: true },
-    { text: "." },
-  ],
-  [
-    { text: "Earlier, I developed " },
+    { text: "Earlier, I co-developed " },
     { text: "RL-Co", href: site.links.rlCo, strong: true },
     {
-      text: ", a two-stage framework for reinforcement-learning-based sim-real co-training of Vision-Language-Action models.",
+      text: ", a two-stage framework for RL-based sim-real co-training of VLA models that drastically reduces real-world demonstration requirements, and contributed to ",
     },
+    { text: "LaWAM", href: site.links.laWam, strong: true },
+    { text: " on latent world action models." },
   ],
   [
     { text: "Before starting my PhD, I received my B.Eng. in Software Engineering from HIT, where I worked with the " },
@@ -104,8 +94,10 @@ export const aboutParagraphs: TextSegment[][] = [
 ];
 
 export const researchInterests = [
-  "Scalable offline reinforcement learning on large robot datasets",
-  "Action Model Pretraining",
+  "Policy post-training with low real-robot cost",
+  "RL-based sim-real co-training for VLA models",
+  "World-model-based policy optimization",
+  "Offline RL and reward/advantage modeling from mixed-quality trajectories",
 ];
 
 export const newsItems: NewsItem[] = [
