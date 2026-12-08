@@ -95,9 +95,6 @@ export const aboutParagraphs: TextSegment[][] = [
 
 export const researchInterests = [
   "Policy post-training with low real-robot cost",
-  "RL-based sim-real co-training for VLA models",
-  "World-model-based policy optimization",
-  "Offline RL and reward/advantage modeling from mixed-quality trajectories",
 ];
 
 export const newsItems: NewsItem[] = [
