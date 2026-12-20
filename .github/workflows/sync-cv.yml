@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 git@github.com:bianhua-12/cv-latex.git /tmp/cv-latex
-          cp /tmp/cv-latex/CV.pdf public/attaches/CV.pdf
+          cp /tmp/cv-latex/vlm/CV_Shuaihang_Chen_VLM_EN_PUBLIC.pdf public/attaches/CV.pdf
 
       - name: Commit and push if changed
         run: |

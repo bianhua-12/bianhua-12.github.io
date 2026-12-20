@@ -1,13 +1,14 @@
 export const site = {
   title: "Shuaihang Chen",
-  role: "Robotics PhD Candidate",
-  affiliation: "Zhongguancun Academy",
-  bio: "Policy post-training with low real-robot cost via sim-real co-training, world models, and offline RL.",
+  role: "Ph.D. Student",
+  affiliation: "Zhongguancun Academy × HIT",
+  bio: "Reinforcement learning post-training for multimodal interactive policies — reward modeling & evaluation, offline RL, and world-model-based RL.",
   links: {
     github: "https://github.com/bianhua-12/",
     scholar: "https://scholar.google.com/citations?user=mvKthu0AAAAJ&hl=zh-CN",
     x: "https://x.com/shuaihangEAI/",
     rlinf: "https://github.com/RLinf/RLinf",
+    ediLab: "https://thusigs-edi-lab.github.io/team/",
     chaoYu: "https://zoeyuchao.github.io/",
     weiNanZhang: "https://homepage.hit.edu.cn/zhangweinan",
     dtGroup: "http://81.70.39.211:2611/",
@@ -50,42 +51,50 @@ export type EngineeringContribution = {
 export const aboutParagraphs: TextSegment[][] = [
   [
     { text: "I am a ", strong: false },
-    { text: "Robotics PhD candidate", strong: true },
-    { text: " in the joint program between Zhongguancun Academy and Harbin Institute of Technology, advised by " },
+    { text: "Ph.D. student", strong: true },
+    { text: " in the joint program between Beijing Zhongguancun Academy and Harbin Institute of Technology, conducting research in the " },
+    { text: "EDI Lab", href: site.links.ediLab },
+    { text: " at Tsinghua Shenzhen International Graduate School (Tsinghua SIGS), advised by " },
     { text: "Chao Yu", href: site.links.chaoYu },
     { text: "." },
   ],
   [
     { text: "My primary research focuses on ", strong: false },
-    { text: "policy post-training with low real-robot cost", strong: true },
+    { text: "reinforcement learning (RL) post-training for multimodal interactive policies", strong: true },
     {
-      text: " for embodied AI. Rather than relying on expensive online real-world rollouts or heavy teleoperation, I study how to effectively improve Vision-Language-Action (VLA) and robot policies through simulation, learned world models, and existing mixed-quality trajectories.",
+      text: ", spanning ",
+    },
+    { text: "reward modeling and closed-loop evaluation", strong: true },
+    { text: ", " },
+    { text: "offline RL", strong: true },
+    { text: ", and " },
+    { text: "world-model-based RL (Model-based RL)", strong: true },
+    {
+      text: ". I focus on addressing reward misalignment, reward hacking, and optimization stability in long-horizon post-training.",
     },
   ],
   [
-    { text: "In this direction, I work on " },
-    { text: "offline RL, reward and advantage modeling", strong: true },
-    { text: ", and " },
-    { text: "world-model-based policy optimization", strong: true },
     {
-      text: " to turn mixed-quality trajectories and virtual rollouts into reliable policy-improvement signals. This line of work includes ",
+      text: "My work includes ",
     },
     { text: "STEAM", href: site.links.steam, strong: true },
-    { text: " and post-training infrastructure contributions to " },
+    { text: " on self-supervised advantage modeling from mixed-quality trajectories, as well as open-source post-training contributions to " },
     { text: "RLinf", href: site.links.rlinf, strong: true },
-    { text: "." },
+    { text: " covering VLM reward serving and training correctness fixes." },
   ],
   [
     { text: "Earlier, I co-developed " },
     { text: "RL-Co", href: site.links.rlCo, strong: true },
     {
-      text: ", a two-stage framework for RL-based sim-real co-training of VLA models that drastically reduces real-world demonstration requirements, and contributed to ",
+      text: ", a two-stage paradigm for RL-based sim-real co-training with real-data regularization anchoring, and contributed to ",
     },
     { text: "LaWAM", href: site.links.laWam, strong: true },
     { text: " on latent world action models." },
   ],
   [
-    { text: "Before starting my PhD, I received my B.Eng. in Software Engineering from HIT, where I worked with the " },
+    { text: "Before starting my Ph.D., I received my B.Eng. in Software Engineering from HIT, where I worked on " },
+    { text: "LLM Multi-Agent Systems and social simulation", strong: true },
+    { text: " with the " },
     { text: "DT Group", href: site.links.dtGroup },
     { text: " at SCIR-DT under " },
     { text: "Prof. Wei-Nan Zhang", href: site.links.weiNanZhang },
@@ -94,7 +103,9 @@ export const aboutParagraphs: TextSegment[][] = [
 ];
 
 export const researchInterests = [
-  "Policy post-training with low real-robot cost",
+  "Multimodal RL Post-Training",
+  "Reward Modeling & Closed-Loop Evaluation",
+  "Offline RL & World-Model-Based RL",
 ];
 
 export const newsItems: NewsItem[] = [
