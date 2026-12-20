@@ -110,6 +110,14 @@ export const researchInterests = [
 
 export const newsItems: NewsItem[] = [
   {
+    date: "2026.12",
+    text: [
+      { text: "A paper I co-authored, " },
+      { text: "STEAM", href: site.links.steam },
+      { text: ", was accepted to ICLR 2027." },
+    ],
+  },
+  {
     date: "2026.09",
     text: [
       { text: "Our co-first-author paper " },
@@ -185,12 +193,12 @@ export const engineeringContributions: EngineeringContribution[] = [
 export const publications: Publication[] = [
   {
     title: "STEAM: Self-Supervised Temporal Ensemble Advantage Modeling for Real-World Robot Learning",
-    badge: "arXiv 2026",
+    badge: "ICLR 2027",
     imageSrc: "https://rlinf.github.io/steam/assets/img/method.png",
     imageAlt: "STEAM method overview",
     authors: "Zhihao Liu*, Qiuyi Gu*, Yitao Wang, Dongming Qiao, Yixian Zhang, Shuaihang Chen, Liangzhi Shi, Tianxing Zhou, Zefang Huang, Kang Chen, Zhen Guo, Quanlu Zhang, Jincheng Yu, Xiaodan Liang, Guoliang Fan, Yu Wang, Feng Gao, Xinlei Chen†, Chao Yu†",
     authorNote: "* Equal contribution · † Corresponding authors",
-    venue: "arXiv preprint, 2026.",
+    venue: "International Conference on Learning Representations (ICLR), 2027.",
     description: "Self-supervised frame-level advantage modeling for learning from mixed-quality real-robot trajectories.",
     paperHref: "https://arxiv.org/abs/2606.29834",
     projectHref: site.links.steam,
